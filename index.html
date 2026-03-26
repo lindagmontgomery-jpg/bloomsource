@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloomSource — Construction Recruiting</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Nunito:wght@300;400;500;600;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Springtime Rockies palette */
+  --bg: #f0f4f0;
+  --surface: #ffffff;
+  --surface2: #f7f9f5;
+  --border: #dce8d6;
+  --border2: #c8dbbf;
+  --text: #2d3b29;
+  --muted: #7a9170;
+  --muted2: #5e7a56;
+
+  /* Mode A — Candidate: Colorado Columbine (warm rose-lavender) */
+  --a: #c0527a;
+  --a-light: #e8a0b8;
+  --a-dim: rgba(192,82,122,0.08);
+  --a-border: rgba(192,82,122,0.28);
+
+  /* Mode B — Job: Lupine / Rocky Mountain Blue */
+  --b: #4a7fb5;
+  --b-light: #90b8e0;
+  --b-dim: rgba(74,127,181,0.08);
+  --b-border: rgba(74,127,181,0.28);
+
+  --active: var(--a);
+  --active-dim: var(--a-dim);
+  --active-border: var(--a-border);
+
+  --radius: 14px;
+  --shadow: 0 2px 16px rgba(60,90,50,0.08);
+  --shadow-md: 0 4px 24px rgba(60,90,50,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  font-size: 15px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Mountain silhouette background */
+body::before {
+  content: '';
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 340px;
+  background:
+    /* Front range — deep pine green */
+    linear-gradient(180deg, transparent 0%, transparent 40%,
+      #c8dbbf 40%, #c8dbbf 55%,
+      #b8d0aa 55%, #b8d0aa 100%);
+  clip-path: polygon(
+    0% 100%, 0% 65%, 4% 58%, 8% 65%, 12% 45%, 16% 55%, 20% 38%,
+    24% 50%, 28% 35%, 32% 48%, 36% 30%, 40% 42%, 44% 28%,
+    48% 40%, 52% 25%, 56% 38%, 60% 22%, 64% 36%, 68% 28%,
+    72% 42%, 76% 32%, 80% 48%, 84% 35%, 88% 52%, 92% 40%,
+    96% 58%, 100% 50%, 100% 100%
+  );
+  pointer-events: none; z-index: 0; opacity: 0.5;
+}
+
+/* Snow caps */
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 180px; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, transparent 100%);
+  clip-path: polygon(
+    20% 100%, 22% 60%, 24% 70%, 28% 30%, 32% 55%, 36% 20%,
+    40% 45%, 44% 15%, 48% 40%, 52% 10%, 56% 35%, 60% 8%,
+    64% 28%, 68% 18%, 72% 38%, 76% 22%, 80% 100%
+  );
+  pointer-events: none; z-index: 0; opacity: 0.6;
+}
+
+/* Floating petals */
+@keyframes petalDrift {
+  0%   { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(100vh) rotate(720deg) translateX(60px); opacity: 0; }
+}
+@keyframes petalDrift2 {
+  0%   { transform: translateY(-20px) rotate(45deg) translateX(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  100% { transform: translateY(100vh) rotate(-540deg) translateX(-80px); opacity: 0; }
+}
+
+.petal {
+  position: fixed; pointer-events: none; z-index: 0;
+  font-size: 14px; user-select: none;
+  animation: petalDrift linear infinite;
+}
+.petal:nth-child(odd) { animation-name: petalDrift2; }
+
+.app { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 20px 100px; }
+
+/* ── HEADER ── */
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 0 32px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 36px;
+  position: relative;
+}
+
+/* Flower border on header */
+header::after {
+  content: '🌸 🌼 🌺 🌸 🌼 🌺 🌸 🌼 🌺 🌸 🌼 🌺 🌸 🌼 🌺 🌸';
+  position: absolute; bottom: -13px; left: 50%; transform: translateX(-50%);
+  font-size: 13px; white-space: nowrap; overflow: hidden;
+  width: 100%; text-align: center; letter-spacing: 2px;
+  background: var(--bg); padding: 0 12px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 800;
+  color: var(--text);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+}
+.logo em { font-style: italic; color: var(--a); transition: color 0.4s; }
+
+.version {
+  font-size: 11px; color: var(--muted);
+  font-family: 'Nunito Sans', sans-serif;
+  border: 1px solid var(--border2); border-radius: 100px;
+  padding: 4px 12px; background: white;
+}
+
+/* ── MODE SELECTOR ── */
+.mode-selector {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-bottom: 40px;
+}
+.mode-card {
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+  background: white;
+  box-shadow: var(--shadow);
+}
+.mode-card::before {
+  content: ''; position: absolute; inset: 0;
+  opacity: 0; transition: opacity 0.3s;
+  border-radius: 16px;
+}
+.mode-card.mode-a::before { background: radial-gradient(ellipse at top left, rgba(192,82,122,0.07), transparent 70%); }
+.mode-card.mode-b::before { background: radial-gradient(ellipse at top left, rgba(74,127,181,0.07), transparent 70%); }
+.mode-card.active.mode-a { border-color: var(--a); box-shadow: 0 4px 20px rgba(192,82,122,0.15); }
+.mode-card.active.mode-b { border-color: var(--b); box-shadow: 0 4px 20px rgba(74,127,181,0.15); }
+.mode-card.active::before { opacity: 1; }
+.mode-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.mode-card.active:hover { transform: translateY(-1px); }
+
+.mode-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+.mode-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.mode-card.mode-a .mode-label { color: var(--a); }
+.mode-card.mode-b .mode-label { color: var(--b); }
+.mode-desc { font-size: 13px; color: var(--muted2); line-height: 1.6; }
+.mode-badge {
+  position: absolute; top: 16px; right: 16px;
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--border2);
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; background: white;
+}
+.mode-card.active.mode-a .mode-badge { border-color: var(--a); background: var(--a); color: white; }
+.mode-card.active.mode-b .mode-badge { border-color: var(--b); background: var(--b); color: white; }
+
+/* ── WORKFLOW PANELS ── */
+.workflow { display: none; animation: fadeUp 0.4s ease; }
+.workflow.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── STEP PROGRESS ── */
+.step-bar {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 36px; overflow-x: auto; padding-bottom: 2px;
+}
+.step-item { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  transition: all 0.3s; background: white;
+  font-family: 'Nunito', sans-serif;
+}
+.step-num.a-active { border-color: var(--a); color: var(--a); background: var(--a-dim); box-shadow: 0 0 0 3px rgba(192,82,122,0.1); }
+.step-num.b-active { border-color: var(--b); color: var(--b); background: var(--b-dim); box-shadow: 0 0 0 3px rgba(74,127,181,0.1); }
+.step-num.done { background: var(--border2); border-color: var(--border2); color: white; }
+.step-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); white-space: nowrap; transition: color 0.3s; }
+.step-item.is-active .step-lbl { color: var(--text); }
+.step-conn { width: 32px; height: 1px; background: var(--border2); flex-shrink: 0; margin: 0 4px; transition: background 0.3s; }
+.step-conn.done { background: var(--border2); }
+
+/* ── PROGRESS BAR ── */
+.prog-bar { height: 4px; background: var(--border); border-radius: 4px; margin-bottom: 36px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; width: 0%; }
+.prog-fill.a { background: linear-gradient(90deg, var(--a-light), var(--a)); }
+.prog-fill.b { background: linear-gradient(90deg, var(--b-light), var(--b)); }
+
+/* ── STEP PANELS ── */
+.step-panel { display: none; }
+.step-panel.active { display: block; animation: fadeUp 0.3s ease; }
+
+.step-eyebrow {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.step-eyebrow.a { color: var(--a); }
+.step-eyebrow.b { color: var(--b); }
+
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px; font-weight: 800;
+  line-height: 1.05; margin-bottom: 10px; color: var(--text);
+  letter-spacing: -0.5px;
+}
+.step-desc { font-size: 14px; color: var(--muted2); line-height: 1.7; margin-bottom: 32px; max-width: 600px; }
+
+/* ── CARDS ── */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.card.highlight-a { border-color: var(--a-border); background: white; box-shadow: 0 2px 16px rgba(192,82,122,0.06); }
+.card.highlight-b { border-color: var(--b-border); background: white; box-shadow: 0 2px 16px rgba(74,127,181,0.06); }
+
+/* ── FORM ── */
+label {
+  display: block; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--muted); margin-bottom: 7px;
+}
+input[type=text], textarea, select {
+  width: 100%; background: var(--surface2);
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 11px 14px; color: var(--text);
+  font-family: 'Nunito', sans-serif; font-size: 15px;
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--active);
+  box-shadow: 0 0 0 3px var(--active-dim);
+}
+textarea { resize: vertical; min-height: 80px; }
+select option { background: white; color: var(--text); }
+.form-row { margin-bottom: 18px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+@media(max-width:580px) { .form-grid { grid-template-columns: 1fr; } .mode-selector { grid-template-columns: 1fr; } }
+
+.input-row { display: flex; gap: 10px; }
+.input-row input { flex: 1; }
+
+/* ── QUICK PILLS ── */
+.quick-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.pill {
+  padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;
+  border: 1.5px solid var(--border2); background: white; color: var(--muted2);
+  cursor: pointer; transition: all 0.2s; user-select: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.pill:hover { border-color: var(--active); color: var(--active); transform: translateY(-1px); }
+.pill.sel-a { border-color: var(--a); color: var(--a); background: var(--a-dim); }
+.pill.sel-b { border-color: var(--b); color: var(--b); background: var(--b-dim); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px; border-radius: 100px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  border: none; transition: all 0.25s; text-decoration: none;
+  white-space: nowrap;
+}
+.btn-a { background: linear-gradient(135deg, #d4658a, var(--a)); color: white; box-shadow: 0 3px 12px rgba(192,82,122,0.3); }
+.btn-a:hover { transform: translateY(-2px); box-shadow: 0 5px 18px rgba(192,82,122,0.4); }
+.btn-b { background: linear-gradient(135deg, #6499c8, var(--b)); color: white; box-shadow: 0 3px 12px rgba(74,127,181,0.3); }
+.btn-b:hover { transform: translateY(-2px); box-shadow: 0 5px 18px rgba(74,127,181,0.4); }
+.btn-ghost { background: white; color: var(--text); border: 1.5px solid var(--border2); box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.btn-ghost:hover { border-color: var(--muted); transform: translateY(-1px); }
+.btn-outline-a { background: white; color: var(--a); border: 1.5px solid var(--a-border); }
+.btn-outline-a:hover { background: var(--a-dim); }
+.btn-outline-b { background: white; color: var(--b); border: 1.5px solid var(--b-border); }
+.btn-outline-b:hover { background: var(--b-dim); }
+.btn-sm { padding: 6px 16px; font-size: 12px; }
+.btn-actions { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+
+/* ── SECTION TITLE ── */
+.sec-title {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--muted); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.count-chip {
+  background: var(--border2); color: var(--text);
+  font-size: 11px; font-weight: 700; border-radius: 100px;
+  padding: 1px 10px; font-family: 'Nunito Sans', sans-serif;
+}
+.count-chip.a { background: var(--a); color: white; }
+.count-chip.b { background: var(--b); color: white; }
+
+/* ── TABLE ── */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th {
+  text-align: left; padding: 9px 12px;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--muted); border-bottom: 1.5px solid var(--border);
+  font-weight: 700;
+}
+.data-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.data-table tr:hover td { background: var(--surface2); }
+.data-table input[type=checkbox] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--active); }
+
+/* ── TAGS ── */
+.tag {
+  display: inline-block; padding: 3px 9px; border-radius: 100px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+}
+.tag-a { background: var(--a-dim); color: var(--a); border: 1px solid var(--a-border); }
+.tag-b { background: var(--b-dim); color: var(--b); border: 1px solid var(--b-border); }
+.tag-gray { background: rgba(122,145,112,0.12); color: var(--muted2); border: 1px solid var(--border2); }
+.tag-blue { background: rgba(74,127,181,0.1); color: var(--b); border: 1px solid var(--b-border); }
+
+/* ── INFO BOX ── */
+.info-box {
+  border-radius: 10px; padding: 13px 16px;
+  font-size: 13px; line-height: 1.6; margin-bottom: 18px;
+  display: flex; gap: 10px;
+}
+.info-box.a { background: var(--a-dim); border: 1px solid var(--a-border); color: #9a3558; }
+.info-box.b { background: var(--b-dim); border: 1px solid var(--b-border); color: #2d5e8e; }
+
+/* ── DIVIDER ── */
+hr { border: none; border-top: 1.5px solid var(--border); margin: 20px 0; }
+
+/* ── PROMPT BOX ── */
+.prompt-box {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  font-family: monospace; font-size: 12px; line-height: 1.8;
+  max-height: 200px; overflow-y: auto; white-space: pre-wrap;
+  color: var(--muted2);
+}
+
+/* ── EXPORT PANEL ── */
+.export-panel {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 36px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  position: relative; overflow: hidden;
+}
+.export-panel::before {
+  content: '🌸 🌼 🌺 🌸 🌼 🌺 🌸';
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  font-size: 16px; letter-spacing: 6px; opacity: 0.5;
+}
+.export-stats { display: flex; justify-content: center; gap: 48px; margin: 24px 0; }
+.export-stat .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px; font-weight: 800; line-height: 1;
+}
+.export-stat .num.a { color: var(--a); }
+.export-stat .num.b { color: var(--b); }
+.export-stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+
+/* ── SPINNER ── */
+.spin {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid rgba(0,0,0,0.15);
+  border-top-color: currentColor; border-radius: 50%;
+  animation: spinning 0.6s linear infinite;
+}
+@keyframes spinning { to { transform: rotate(360deg); } }
+
+/* ── COPY CONFIRM ── */
+.copy-confirm {
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 10px; padding: 14px 18px; text-align: center;
+  margin-top: 16px; display: none; color: var(--muted2); font-size: 13px;
+}
+.copy-confirm.show { display: block; animation: fadeUp 0.3s ease; }
+
+.hidden { display: none !important; }
+
+/* ══ SLIDE-IN CHAT PANEL ══ */
+.chat-overlay {
+  position: fixed; inset: 0;
+  background: rgba(45,59,41,0.35);
+  backdrop-filter: blur(3px);
+  z-index: 100;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.chat-overlay.open { opacity: 1; pointer-events: all; }
+
+.chat-panel {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 420px; max-width: 95vw;
+  background: white;
+  box-shadow: -8px 0 48px rgba(45,59,41,0.18);
+  z-index: 101;
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.38s cubic-bezier(0.22,1,0.36,1);
+  border-left: 2px solid var(--border);
+}
+.chat-panel.open { transform: translateX(0); }
+
+.chat-header {
+  padding: 18px 20px 16px;
+  border-bottom: 1.5px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface2);
+  flex-shrink: 0;
+}
+.chat-header-icon {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.chat-header-icon.a { background: var(--a-dim); border: 1.5px solid var(--a-border); }
+.chat-header-icon.b { background: var(--b-dim); border: 1.5px solid var(--b-border); }
+.chat-header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700; color: var(--text);
+}
+.chat-header-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.chat-close {
+  margin-left: auto; background: none; border: none;
+  color: var(--muted); font-size: 20px; cursor: pointer;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.chat-close:hover { background: var(--border); color: var(--text); }
+
+.chat-context-bar {
+  padding: 10px 16px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px; color: var(--muted2);
+  line-height: 1.5; flex-shrink: 0;
+}
+.chat-context-bar strong { color: var(--text); }
+
+.chat-messages {
+  flex: 1; overflow-y: auto;
+  padding: 16px; display: flex;
+  flex-direction: column; gap: 12px;
+}
+
+.chat-msg {
+  display: flex; gap: 10px; align-items: flex-start;
+  animation: fadeUp 0.25s ease;
+}
+.chat-msg.user { flex-direction: row-reverse; }
+
+.chat-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0; margin-top: 2px;
+}
+.chat-avatar.ai { background: var(--surface2); border: 1.5px solid var(--border2); }
+.chat-avatar.user-av { background: var(--active); color: white; font-size: 12px; font-weight: 700; }
+
+.chat-bubble {
+  max-width: 82%; padding: 10px 14px;
+  border-radius: 14px; font-size: 13px; line-height: 1.6;
+}
+.chat-msg.ai .chat-bubble {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 4px 14px 14px 14px; color: var(--text);
+}
+.chat-msg.user .chat-bubble {
+  background: var(--active); color: white;
+  border-radius: 14px 4px 14px 14px;
+}
+
+.chat-typing {
+  display: flex; gap: 4px; align-items: center; padding: 12px 14px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 4px 14px 14px 14px;
+  max-width: 60px;
+}
+.chat-typing span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--muted2); animation: typingDot 1.2s infinite;
+}
+.chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.chat-input-area {
+  padding: 14px 16px;
+  border-top: 1.5px solid var(--border);
+  background: white; flex-shrink: 0;
+}
+.chat-input-row { display: flex; gap: 8px; align-items: flex-end; }
+.chat-input {
+  flex: 1; background: var(--surface2);
+  border: 1.5px solid var(--border); border-radius: 20px;
+  padding: 9px 16px; color: var(--text);
+  font-family: 'Nunito', sans-serif; font-size: 14px;
+  outline: none; resize: none; max-height: 100px;
+  transition: border-color 0.2s;
+  line-height: 1.4;
+}
+.chat-input:focus { border-color: var(--active); }
+.chat-send {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--active); color: white;
+  border: none; cursor: pointer; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.chat-send:hover { transform: scale(1.08); }
+.chat-send:disabled { opacity: 0.4; cursor: default; transform: none; }
+
+/* Trigger button floating */
+.chat-trigger {
+  position: fixed; bottom: 28px; right: 28px;
+  z-index: 99; display: flex; align-items: center; gap: 10px;
+  padding: 13px 22px; border-radius: 100px;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px;
+  cursor: pointer; border: none;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  transition: all 0.25s; color: white;
+  animation: triggerPulse 3s ease infinite;
+}
+.chat-trigger.a { background: linear-gradient(135deg, #d4658a, var(--a)); }
+.chat-trigger.b { background: linear-gradient(135deg, #6499c8, var(--b)); }
+.chat-trigger:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+@keyframes triggerPulse {
+  0%, 100% { box-shadow: 0 4px 24px rgba(0,0,0,0.15); }
+  50% { box-shadow: 0 4px 32px rgba(192,82,122,0.4); }
+}
+body.mode-b-active .chat-trigger {
+  animation-name: triggerPulseB;
+}
+@keyframes triggerPulseB {
+  0%, 100% { box-shadow: 0 4px 24px rgba(0,0,0,0.15); }
+  50% { box-shadow: 0 4px 32px rgba(74,127,181,0.4); }
+}
+
+/* ── API KEY SETUP MODAL ── */
+.setup-modal {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(45,59,41,0.75);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.setup-modal.hidden { display: none; }
+.setup-box {
+  background: white; border-radius: 20px;
+  padding: 40px 36px; max-width: 460px; width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  text-align: center; animation: fadeUp 0.4s ease;
+}
+.setup-flower { font-size: 48px; margin-bottom: 16px; }
+.setup-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 8px;
+}
+.setup-box p { font-size: 14px; color: var(--muted2); line-height: 1.6; margin-bottom: 22px; }
+.setup-input {
+  width: 100%; padding: 13px 16px;
+  border: 2px solid var(--border); border-radius: 10px;
+  font-size: 13px; font-family: monospace; letter-spacing: 1px;
+  margin-bottom: 14px; outline: none; transition: border-color 0.2s;
+  color: var(--text); background: var(--surface2);
+}
+.setup-input:focus { border-color: var(--a); }
+.setup-note { font-size: 11px; color: var(--muted); margin-top: 14px; line-height: 1.7; }
+.setup-note a { color: var(--a); text-decoration: none; }
+.setup-note a:hover { text-decoration: underline; }
+.setup-security {
+  background: rgba(74,127,181,0.06); border: 1px solid rgba(74,127,181,0.2);
+  border-radius: 8px; padding: 10px 14px; font-size: 11px; color: #2d5e8e;
+  margin-bottom: 16px; text-align: left; line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<!-- ── API KEY SETUP MODAL ── -->
+<div class="setup-modal" id="setupModal">
+  <div class="setup-box">
+    <div class="setup-flower">🌸</div>
+    <h2>Welcome to BloomSource</h2>
+    <p>Enter your Anthropic API key to power the AI search and assistant. Your key is stored only in your browser and sent only to Anthropic.</p>
+    <div class="setup-security">
+      🔒 <strong>Your key never leaves your browser</strong> except to call api.anthropic.com directly. It is not stored on any server.
+    </div>
+    <input type="password" class="setup-input" id="setupKeyInput" placeholder="sk-ant-api03-..." autocomplete="off">
+    <button class="btn btn-a" onclick="saveApiKey()" style="width:100%; justify-content:center; padding:14px; font-size:16px;">
+      Start BloomSource 🌸
+    </button>
+    <div class="setup-note">
+      Don't have a key? Get one free at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a><br>
+      Already have a key saved? <a href="#" onclick="skipSetup()">Skip this screen</a>
+    </div>
+  </div>
+</div>
+<!-- Floating petals -->
+<div class="petal" style="left:5%; animation-duration:12s; animation-delay:0s;">🌸</div>
+<div class="petal" style="left:15%; animation-duration:15s; animation-delay:3s;">🌼</div>
+<div class="petal" style="left:28%; animation-duration:11s; animation-delay:6s;">🌺</div>
+<div class="petal" style="left:42%; animation-duration:14s; animation-delay:1s;">🌸</div>
+<div class="petal" style="left:58%; animation-duration:13s; animation-delay:8s;">🌼</div>
+<div class="petal" style="left:70%; animation-duration:16s; animation-delay:4s;">🌸</div>
+<div class="petal" style="left:82%; animation-duration:10s; animation-delay:2s;">🌺</div>
+<div class="petal" style="left:92%; animation-duration:14s; animation-delay:7s;">🌼</div>
+
+<div class="app">
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Bloom<em>Source</em> 🌸</div>
+  <div class="version">Construction Recruiting · Spring Edition</div>
+</header>
+
+<!-- MODE SELECTOR -->
+<div class="mode-selector" id="modeSel">
+    <div class="mode-card mode-a active" onclick="selectMode('a')">
+      <div class="mode-badge" id="badge-a">✓</div>
+      <span class="mode-icon">🌷</span>
+      <div class="mode-label">I Have a Candidate</div>
+      <div class="mode-desc">Find companies actively hiring for their role, then get the hiring manager's name and contact info.</div>
+    </div>
+    <div class="mode-card mode-b" onclick="selectMode('b')">
+      <div class="mode-badge" id="badge-b"></div>
+      <span class="mode-icon">🏔️</span>
+      <div class="mode-label">I Have a Job to Fill</div>
+      <div class="mode-desc">Find competitors of your client who employ people in this role, then get those employees' contact info.</div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════
+     WORKFLOW A — I HAVE A CANDIDATE
+════════════════════════════════════ -->
+<div class="workflow active" id="wf-a">
+
+  <div class="prog-bar"><div class="prog-fill a" id="prog-a" style="width:25%"></div></div>
+
+  <div class="step-bar" id="stepbar-a">
+    <div class="step-item is-active" id="sa-nav1">
+      <div class="step-num a-active" id="sa-n1">1</div>
+      <div class="step-lbl">Candidate Profile</div>
+    </div>
+    <div class="step-conn" id="sa-c1"></div>
+    <div class="step-item" id="sa-nav2">
+      <div class="step-num" id="sa-n2">2</div>
+      <div class="step-lbl">Find Hiring Cos</div>
+    </div>
+    <div class="step-conn" id="sa-c2"></div>
+    <div class="step-item" id="sa-nav3">
+      <div class="step-num" id="sa-n3">3</div>
+      <div class="step-lbl">Hiring Managers</div>
+    </div>
+    <div class="step-conn" id="sa-c3"></div>
+    <div class="step-item" id="sa-nav4">
+      <div class="step-num" id="sa-n4">4</div>
+      <div class="step-lbl">Get Contacts</div>
+    </div>
+  </div>
+
+  <!-- A·1 — Candidate Profile -->
+  <div class="step-panel active" id="sa-p1">
+    <div class="step-eyebrow a">Workflow A · Step 1</div>
+    <div class="step-title">CANDIDATE PROFILE</div>
+    <div class="step-desc">Describe your candidate so we can find the right companies hiring for their exact background.</div>
+
+    <div class="card highlight-a">
+      <div class="form-grid">
+        <div>
+          <label>Candidate's Current Title</label>
+          <input type="text" id="a-title" placeholder="e.g. Superintendent, Estimator...">
+        </div>
+        <div>
+          <label>Geography</label>
+          <input type="text" id="a-geo" placeholder="e.g. Texas, Dallas-Fort Worth...">
+          <div class="quick-pills" style="margin-top:8px;">
+            <span class="pill" onclick="setVal('a-geo','United States')">🇺🇸 National</span>
+            <span class="pill" onclick="setVal('a-geo','Texas')">Texas</span>
+            <span class="pill" onclick="setVal('a-geo','California')">California</span>
+            <span class="pill" onclick="setVal('a-geo','Florida')">Florida</span>
+            <span class="pill" onclick="setVal('a-geo','Southeast US')">Southeast</span>
+            <span class="pill" onclick="setVal('a-geo','Midwest')">Midwest</span>
+            <span class="pill" onclick="setVal('a-geo','Northeast US')">Northeast</span>
+          </div>
+        </div>
+        <div>
+          <label>Years of Experience</label>
+          <select id="a-exp">
+            <option value="2+">2+ years</option>
+            <option value="5+" selected>5+ years</option>
+            <option value="8+">8+ years</option>
+            <option value="10+">10+ years</option>
+            <option value="15+">15+ years</option>
+          </select>
+        </div>
+        <div>
+          <label>Construction Sector</label>
+          <select id="a-sector">
+            <option value="">All Sectors</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Industrial">Industrial</option>
+            <option value="Data Center">Data Center</option>
+            <option value="Multifamily">Multifamily</option>
+            <option value="Civil / Infrastructure">Civil / Infrastructure</option>
+            <option value="Education">Education</option>
+            <option value="Government / Federal">Government / Federal</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Key Skills / Keywords</label>
+        <input type="text" id="a-skills" placeholder="e.g. ground-up, Procore, LEED, design-build, $50M+ projects...">
+      </div>
+      <div class="form-row" style="margin-bottom:0">
+        <label>Candidate Notes (optional)</label>
+        <textarea id="a-notes" placeholder="Any other details — salary expectations, relocation, certifications..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-actions">
+      <button class="btn btn-a" onclick="aGoTo(2)">Find Hiring Companies →</button>
+    </div>
+  </div>
+
+  <!-- A·2 — Find Hiring Companies -->
+  <div class="step-panel" id="sa-p2">
+    <div class="step-eyebrow a">Workflow A · Step 2</div>
+    <div class="step-title">HIRING COMPANIES</div>
+    <div class="step-desc">Finding real companies actively posting for your candidate's role in your target geography.</div>
+
+    <div class="card highlight-a">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+        <div style="flex:1;">
+          <div class="sec-title" style="margin-bottom:4px;">Searching for
+            <span id="a-search-label" style="color:var(--a); text-transform:none; letter-spacing:0; font-size:13px; font-weight:700;"></span>
+          </div>
+          <div style="font-size:12px; color:var(--muted2);">AI searches real hiring patterns + opens job boards in new tabs</div>
+        </div>
+        <button class="btn btn-a" id="a-search-btn" onclick="aSearchCompanies()">
+          <span id="a-search-txt">🔍 Find Hiring Companies</span>
+          <span id="a-search-spin" class="spin hidden"></span>
+        </button>
+      </div>
+
+      <div class="sec-title" style="margin-bottom:8px;">Also open on job boards</div>
+      <div class="quick-pills" style="margin-bottom:0;">
+        <span class="pill" onclick="aOpenBoard('indeed')">📋 Indeed</span>
+        <span class="pill" onclick="aOpenBoard('linkedin')">🔷 LinkedIn Jobs</span>
+        <span class="pill" onclick="aOpenBoard('zip')">🟢 ZipRecruiter</span>
+        <span class="pill" onclick="aOpenBoard('construction')">🏗 ConstructionJobs</span>
+        <span class="pill" onclick="aOpenBoard('agc')">🔨 AGC Board</span>
+      </div>
+    </div>
+
+    <div id="a-companies-section" class="hidden">
+      <div class="card">
+        <div class="sec-title">
+          Hiring Companies Found
+          <span class="count-chip a" id="a-co-count">0</span>
+          <button class="btn btn-outline-a btn-sm" style="margin-left:auto;" onclick="aSelectAll()">Select All</button>
+        </div>
+        <table class="data-table">
+          <thead><tr>
+            <th></th><th>Company</th><th>Role</th><th>Location</th><th>Why a Match</th>
+          </tr></thead>
+          <tbody id="a-co-body"></tbody>
+        </table>
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <div class="sec-title" style="margin-bottom:8px;">Add a company you found on the job boards</div>
+          <div class="input-row">
+            <input type="text" id="a-manual-co" placeholder="Company name...">
+            <button class="btn btn-ghost btn-sm" onclick="aAddManual()">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-actions">
+      <button class="btn btn-ghost" onclick="aGoTo(1)">← Back</button>
+      <button class="btn btn-a" onclick="aGoTo(3)" id="a-to-3" style="display:none">Find Hiring Managers →</button>
+    </div>
+  </div>
+
+  <!-- A·3 — Hiring Managers -->
+  <div class="step-panel" id="sa-p3">
+    <div class="step-eyebrow a">Workflow A · Step 3</div>
+    <div class="step-title">HIRING MANAGERS</div>
+    <div class="step-desc">For each company, identify the likely hiring manager — VP of Operations, Director of Construction, or Regional Manager.</div>
+
+    <div class="info-box a">🎯 Hiring managers are usually VP Operations, Director of Construction, Regional Manager, or Chief Estimator depending on the role. We target these titles specifically.</div>
+
+    <div class="card">
+      <div class="sec-title">Target Titles for Hiring Managers</div>
+      <div class="quick-pills" id="a-hm-titles">
+        <span class="pill sel-a">VP of Operations</span>
+        <span class="pill sel-a">Director of Construction</span>
+        <span class="pill sel-a">Regional Manager</span>
+        <span class="pill sel-a">VP of Preconstruction</span>
+        <span class="pill">Chief Estimator</span>
+        <span class="pill">Division Manager</span>
+        <span class="pill">Director of Project Management</span>
+        <span class="pill">SVP Construction</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Selected Companies
+        <span class="count-chip a" id="a-sel-count">0</span>
+      </div>
+      <div id="a-sel-list" style="display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px;"></div>
+      <hr>
+      <div class="sec-title" style="margin-top:16px;">Generate LinkedIn + Seamless Search</div>
+      <button class="btn btn-a" onclick="aGeneratePrompt()" style="width:100%; justify-content:center; padding:14px;">
+        ✦ Generate Claude Chrome Extension Prompt
+      </button>
+    </div>
+
+    <div id="a-prompt-section" class="hidden">
+      <div class="card">
+        <div class="sec-title">Your Prompt — Paste into Claude Chrome Extension</div>
+        <div class="prompt-box" id="a-prompt-box"></div>
+        <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn btn-a" onclick="aCopyPrompt()">📋 Copy Prompt</button>
+          <button class="btn btn-ghost btn-sm" onclick="aGoTo(4)">Continue to Export →</button>
+        </div>
+        <div class="copy-confirm" id="a-copied">
+          ✅ Copied! Open the Claude Chrome extension and paste it in.
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-actions">
+      <button class="btn btn-ghost" onclick="aGoTo(2)">← Back</button>
+    </div>
+  </div>
+
+  <!-- A·4 — Export -->
+  <div class="step-panel" id="sa-p4">
+    <div class="step-eyebrow a">Workflow A · Step 4</div>
+    <div class="step-title">EXPORT & CONTACTS</div>
+    <div class="step-desc">Download your full target list — companies, hiring manager titles, and search strings for Seamless.AI.</div>
+
+    <div class="export-panel">
+      <div style="font-size:40px; margin-bottom:12px;">🎯</div>
+      <div style="font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:800;">Candidate Placement Package</div>
+      <div style="font-size:13px; color:var(--muted2); margin-top:6px;" id="a-candidate-summary"></div>
+      <div class="export-stats">
+        <div class="export-stat"><div class="num a" id="a-exp-cos">0</div><div class="lbl">Hiring Companies</div></div>
+        <div class="export-stat"><div class="num a" id="a-exp-hm">0</div><div class="lbl">HM Titles</div></div>
+      </div>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-a" onclick="aExportCSV()" style="padding:14px 32px; font-size:16px;">⬇️ Download CSV</button>
+        <a class="btn btn-ghost" href="https://app.seamless.ai/search/people" target="_blank">⚡ Open Seamless.AI</a>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-top:14px;">CSV includes: companies, roles, hiring manager titles, LinkedIn search strings, Seamless search strings</div>
+    </div>
+
+    <div class="btn-actions">
+      <button class="btn btn-ghost" onclick="aGoTo(3)">← Back</button>
+      <button class="btn btn-ghost" onclick="resetAll()">🔄 Start Over</button>
+    </div>
+  </div>
+
+</div><!-- /wf-a -->
+
+
+<!-- ════════════════════════════════════
+     WORKFLOW B — I HAVE A JOB TO FILL
+════════════════════════════════════ -->
+<div class="workflow" id="wf-b">
+
+  <div class="prog-bar"><div class="prog-fill b" id="prog-b" style="width:25%"></div></div>
+
+  <div class="step-bar" id="stepbar-b">
+    <div class="step-item is-active" id="sb-nav1">
+      <div class="step-num b-active" id="sb-n1">1</div>
+      <div class="step-lbl">Job Details</div>
+    </div>
+    <div class="step-conn" id="sb-c1"></div>
+    <div class="step-item" id="sb-nav2">
+      <div class="step-num" id="sb-n2">2</div>
+      <div class="step-lbl">Client + Competitors</div>
+    </div>
+    <div class="step-conn" id="sb-c2"></div>
+    <div class="step-item" id="sb-nav3">
+      <div class="step-num" id="sb-n3">3</div>
+      <div class="step-lbl">Find Candidates</div>
+    </div>
+    <div class="step-conn" id="sb-c3"></div>
+    <div class="step-item" id="sb-nav4">
+      <div class="step-num" id="sb-n4">4</div>
+      <div class="step-lbl">Get Contacts</div>
+    </div>
+  </div>
+
+  <!-- B·1 — Job Details -->
+  <div class="step-panel active" id="sb-p1">
+    <div class="step-eyebrow b">Workflow B · Step 1</div>
+    <div class="step-title">JOB DETAILS</div>
+    <div class="step-desc">Describe the role you need to fill. We'll use this to find people currently doing this job at competitor companies.</div>
+
+    <div class="card highlight-b">
+      <div class="form-grid">
+        <div>
+          <label>Job Title</label>
+          <input type="text" id="b-title" placeholder="e.g. Superintendent, Senior Estimator...">
+        </div>
+        <div>
+          <label>Geography</label>
+          <input type="text" id="b-geo" placeholder="e.g. Texas, Dallas-Fort Worth...">
+          <div class="quick-pills" style="margin-top:8px;">
+            <span class="pill" onclick="setVal('b-geo','United States')">🇺🇸 National</span>
+            <span class="pill" onclick="setVal('b-geo','Texas')">Texas</span>
+            <span class="pill" onclick="setVal('b-geo','California')">California</span>
+            <span class="pill" onclick="setVal('b-geo','Florida')">Florida</span>
+            <span class="pill" onclick="setVal('b-geo','Southeast US')">Southeast</span>
+            <span class="pill" onclick="setVal('b-geo','Midwest')">Midwest</span>
+            <span class="pill" onclick="setVal('b-geo','Northeast US')">Northeast</span>
+          </div>
+        </div>
+        <div>
+          <label>Min. Experience Required</label>
+          <select id="b-exp">
+            <option value="2+">2+ years</option>
+            <option value="5+" selected>5+ years</option>
+            <option value="8+">8+ years</option>
+            <option value="10+">10+ years</option>
+            <option value="15+">15+ years</option>
+          </select>
+        </div>
+        <div>
+          <label>Construction Sector</label>
+          <select id="b-sector">
+            <option value="">All Sectors</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Industrial">Industrial</option>
+            <option value="Data Center">Data Center</option>
+            <option value="Multifamily">Multifamily</option>
+            <option value="Civil / Infrastructure">Civil / Infrastructure</option>
+            <option value="Education">Education</option>
+            <option value="Government / Federal">Government / Federal</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label>Project Size</label>
+          <select id="b-projsize">
+            <option value="">Any Size</option>
+            <option value="$1M+">$1M+</option>
+            <option value="$5M+">$5M+</option>
+            <option value="$10M+" selected>$10M+</option>
+            <option value="$50M+">$50M+</option>
+            <option value="$100M+">$100M+</option>
+          </select>
+        </div>
+        <div>
+          <label>Salary Range (optional)</label>
+          <input type="text" id="b-salary" placeholder="e.g. $120k–$160k + bonus">
+        </div>
+      </div>
+      <div class="form-row" style="margin-bottom:0">
+        <label>Job Requirements / Key Skills</label>
+        <textarea id="b-reqs" placeholder="e.g. Ground-up commercial GC experience, Procore, managing subs, $20M+ projects..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-actions">
+      <button class="btn btn-b" onclick="bGoTo(2)">Add Client + Find Competitors →</button>
+    </div>
+  </div>
+
+  <!-- B·2 — Client + Competitors -->
+  <div class="step-panel" id="sb-p2">
+    <div class="step-eyebrow b">Workflow B · Step 2</div>
+    <div class="step-title">CLIENT + COMPETITORS</div>
+    <div class="step-desc">Enter your client's company name to find their primary competitors — these are your candidate pools.</div>
+
+    <div class="card highlight-b">
+      <div class="sec-title">Your Client</div>
+      <div class="input-row" style="margin-bottom:8px;">
+        <input type="text" id="b-client" placeholder="e.g. Turner Construction, DPR, Hensel Phelps...">
+        <button class="btn btn-b btn-sm" onclick="bFindCompetitors()">
+          <span id="b-comp-txt">Find Competitors</span>
+          <span id="b-comp-spin" class="spin hidden"></span>
+        </button>
+      </div>
+      <div class="info-box b" style="margin-bottom:0; margin-top:10px;">💡 We exclude your client from the target list — we're recruiting <em>from</em> their competitors, not at them.</div>
+    </div>
+
+    <div id="b-comp-results" class="hidden">
+      <div class="card">
+        <div class="sec-title">
+          Primary Competitors
+          <span class="count-chip b" id="b-comp-count">0</span>
+          <button class="btn btn-outline-b btn-sm" style="margin-left:auto;" onclick="bSelectAllComps()">Select All</button>
+        </div>
+        <div id="b-comp-cards" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;"></div>
+        <hr>
+        <div class="sec-title" style="margin-top:14px;">Add Company Manually</div>
+        <div class="input-row">
+          <input type="text" id="b-manual-comp" placeholder="Additional competitor...">
+          <button class="btn btn-ghost btn-sm" onclick="bAddManualComp()">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-actions">
+      <button class="btn btn-ghost" onclick="bGoTo(1)">← Back</button>
+      <button class="btn btn-b" id="b-to-3" onclick="bGoTo(3)" style="display:none">Find Candidates →</button>
+    </div>
+  </div>
+
+  <!-- B·3 — Find Candidates -->
+  <div class="step-panel" id="sb-p3">
+    <div class="step-eyebrow b">Workflow B · Step 3</div>
+    <div class="step-title">FIND CANDIDATES</div>
+    <div class="step-desc">Your full search context is ready. Launch Claude Chrome Extension to browse LinkedIn for people in this role at competitor companies, then pull their contact info from Seamless.</div>
+
+    <div class="card" style="border-color:var(--b-border);">
+      <div class="sec-title">Search Context Preview</div>
+      <div id="b-context-preview" style="font-size:13px; line-height:2; color:var(--muted2); margin-bottom:18px;"></div>
+      <button class="btn btn-b" onclick="bGeneratePrompt()" style="width:100%; justify-content:center; padding:14px; font-size:16px;">
+        ✦ Generate Prompt &amp; Copy to Clipboard
+      </button>
+      <div style="font-size:12px; color:var(--muted); text-align:center; margin-top:8px;">Then paste into the Claude Chrome extension sidebar</div>
+    </div>
+
+    <div id="b-prompt-section" class="hidden">
+      <div class="card">
+        <div class="sec-title">Full Prompt</div>
+        <div class="prompt-box" id="b-prompt-box"></div>
+        <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn btn-b" onclick="bCopyPrompt()">📋 Copy Again</button>
+          <button class="btn btn-ghost btn-sm" onclick="bGoTo(4)">Continue to Export →</button>
+        </div>
+        <div class="copy-confirm" id="b-copied">
+          ✅ Copied! Open the Claude Chrome extension and paste it in.
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box b" style="margin-top:16px;">
+      <div>
+        <strong>How it works:</strong> Claude opens LinkedIn Sales Navigator, applies your filters, finds people currently in this role at the competitor companies, then moves to Seamless.AI to pull their direct phone and email. It pauses for your approval at each step.
+      </div>
+    </div>
+
+    <div class="btn-actions">
+      <button class="btn btn-ghost" onclick="bGoTo(2)">← Back</button>
+      <button class="btn btn-ghost" onclick="bGoTo(4)">Skip to Export →</button>
+    </div>
+  </div>
+
+  <!-- B·4 — Export -->
+  <div class="step-panel" id="sb-p4">
+    <div class="step-eyebrow b">Workflow B · Step 4</div>
+    <div class="step-title">EXPORT & CONTACTS</div>
+    <div class="step-desc">Download your full sourcing package — competitor companies, target roles, and search strings.</div>
+
+    <div class="export-panel">
+      <div style="font-size:40px; margin-bottom:12px;">💼</div>
+      <div style="font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:800;">Job Fill Package</div>
+      <div style="font-size:13px; color:var(--muted2); margin-top:6px;" id="b-job-summary"></div>
+      <div class="export-stats">
+        <div class="export-stat"><div class="num b" id="b-exp-cos">0</div><div class="lbl">Competitor Cos</div></div>
+        <div class="export-stat"><div class="num b" id="b-exp-role">1</div><div class="lbl">Target Role</div></div>
+      </div>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-b" onclick="bExportCSV()" style="padding:14px 32px; font-size:16px;">⬇️ Download CSV</button>
+        <a class="btn btn-ghost" href="https://app.seamless.ai/search/people" target="_blank">⚡ Open Seamless.AI</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/sales/search/people" target="_blank">🔷 Open Sales Navigator</a>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-top:14px;">CSV includes: competitor companies, target role, geography, experience, search strings for LinkedIn + Seamless</div>
+    </div>
+
+    <div class="btn-actions">
+      <button class="btn btn-ghost" onclick="bGoTo(3)">← Back</button>
+      <button class="btn btn-ghost" onclick="resetAll()">🔄 Start Over</button>
+    </div>
+  </div>
+
+</div><!-- /wf-b -->
+
+</div><!-- /app -->
+
+<!-- ══ FLOATING CHAT TRIGGER ══ -->
+<button class="chat-trigger a" id="chatTrigger" onclick="openChat()">
+  🌸 Ask AI Assistant
+</button>
+
+<!-- ══ CHAT OVERLAY ══ -->
+<div class="chat-overlay" id="chatOverlay" onclick="closeChat()"></div>
+
+<!-- ══ SLIDE-IN CHAT PANEL ══ -->
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-header-icon a" id="chatIcon">🌸</div>
+    <div>
+      <div class="chat-header-title">BloomSource Assistant</div>
+      <div class="chat-header-sub" id="chatSub">Your sourcing context is loaded</div>
+    </div>
+    <button class="chat-close" onclick="closeChat()">✕</button>
+  </div>
+
+  <div class="chat-context-bar" id="chatContextBar">
+    Loading your search context...
+  </div>
+
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="chat-input-area">
+    <div class="chat-input-row">
+      <textarea class="chat-input" id="chatInput" placeholder="Ask anything about your search..." rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"
+        oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px'"></textarea>
+      <button class="chat-send" id="chatSendBtn" onclick="sendChat()">➤</button>
+    </div>
+    <div style="font-size:11px; color:var(--muted); margin-top:7px; text-align:center;">
+      Shift+Enter for new line · Enter to send
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════
+// STATE
+// ══════════════════════════════
+const S = {
+  mode: 'a',
+  a: { step: 1, companies: [], selectedCompanies: [] },
+  b: { step: 1, competitors: [], selectedCompetitors: [], clientName: '' }
+};
+
+// ══════════════════════════════
+// MODE SWITCHING
+// ══════════════════════════════
+function selectMode(m) {
+  S.mode = m;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
+  document.querySelector('.mode-card.mode-' + m).classList.add('active');
+  document.getElementById('badge-a').textContent = m === 'a' ? '✓' : '';
+  document.getElementById('badge-b').textContent = m === 'b' ? '✓' : '';
+  document.getElementById('wf-a').classList.toggle('active', m === 'a');
+  document.getElementById('wf-b').classList.toggle('active', m === 'b');
+  document.querySelector('.logo em').style.color = m === 'a' ? 'var(--a)' : 'var(--b)';
+  document.body.classList.toggle('mode-b-active', m === 'b');
+}
+
+// ══════════════════════════════
+// HELPERS
+// ══════════════════════════════
+function setVal(id, val) {
+  document.getElementById(id).value = val;
+}
+
+function updateStepBar(prefix, n, total) {
+  const pct = [25, 50, 75, 100];
+  document.getElementById('prog-' + prefix).style.width = pct[n-1] + '%';
+  for (let i = 1; i <= total; i++) {
+    const num = document.getElementById(prefix + '-n' + i);
+    const nav = document.getElementById(prefix + '-nav' + i);
+    const cls = S.mode === 'a' ? 'a-active' : 'b-active';
+    num.className = 'step-num';
+    nav.className = 'step-item';
+    if (i < n) { num.classList.add('done'); num.textContent = '✓'; }
+    else if (i === n) { num.classList.add(cls); num.textContent = i; nav.classList.add('is-active'); }
+    else { num.textContent = i; }
+    if (i < total) {
+      const conn = document.getElementById(prefix + '-c' + i);
+      if (conn) conn.className = 'step-conn' + (i < n ? ' done' : '');
+    }
+  }
+}
+
+// ══════════════════════════════
+// WORKFLOW A — CANDIDATE
+// ══════════════════════════════
+function aGoTo(n) {
+  if (n === 3) buildAStep3();
+  if (n === 4) buildAStep4();
+  document.querySelectorAll('#wf-a .step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('sa-p' + n).classList.add('active');
+  updateStepBar('sa', n, 4);
+  S.a.step = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const aSampleCompanies = [
+  { name: 'Turner Construction', role: 'Superintendent', location: 'Multiple Locations', source: 'Indeed' },
+  { name: 'Hensel Phelps', role: 'Senior Superintendent', location: 'Denver, CO', source: 'LinkedIn' },
+  { name: 'DPR Construction', role: 'Project Superintendent', location: 'Austin, TX', source: 'ZipRecruiter' },
+  { name: 'McCarthy Building Companies', role: 'Estimator', location: 'Dallas, TX', source: 'Indeed' },
+  { name: 'Mortenson Construction', role: 'Project Manager', location: 'Minneapolis, MN', source: 'LinkedIn' },
+  { name: 'Walsh Group', role: 'Senior Estimator', location: 'Chicago, IL', source: 'Indeed' },
+  { name: 'Gilbane Building Company', role: 'Superintendent', location: 'Providence, RI', source: 'LinkedIn' },
+  { name: 'Skanska USA', role: 'Project Engineer', location: 'Seattle, WA', source: 'ZipRecruiter' },
+  { name: 'Balfour Beatty US', role: 'Senior Project Manager', location: 'Atlanta, GA', source: 'Indeed' },
+  { name: 'Swinerton Builders', role: 'Preconstruction Manager', location: 'San Francisco, CA', source: 'LinkedIn' },
+];
+
+function aOpenBoard(board) {
+  const role = encodeURIComponent(document.getElementById('a-title').value || 'Superintendent');
+  const geo = encodeURIComponent(document.getElementById('a-geo').value || 'United States');
+  const urls = {
+    indeed: `https://www.indeed.com/jobs?q=${role}+construction&l=${geo}`,
+    linkedin: `https://www.linkedin.com/jobs/search/?keywords=${role}+construction&location=${geo}`,
+    zip: `https://www.ziprecruiter.com/jobs-search?search=${role}+construction&location=${geo}`,
+    construction: `https://www.constructionjobs.com/jobs/search/?q=${role}&location=${geo}`,
+    agc: `https://jobs.agc.org/jobs/?q=${role}&location=${geo}`
+  };
+  window.open(urls[board], '_blank');
+}
+
+// aSearchCompanies defined above in GitHub Pages section
+
+// ══════════════════════════════
+// API KEY MANAGEMENT
+// ══════════════════════════════
+function saveApiKey() {
+  const key = document.getElementById('setupKeyInput').value.trim();
+  if (!key || !key.startsWith('sk-ant')) {
+    document.getElementById('setupKeyInput').style.borderColor = '#e05555';
+    document.getElementById('setupKeyInput').placeholder = 'Key must start with sk-ant-...';
+    return;
+  }
+  localStorage.setItem('bloomsource_api_key', key);
+  document.getElementById('setupModal').classList.add('hidden');
+}
+
+function skipSetup() {
+  if (getApiKey()) {
+    document.getElementById('setupModal').classList.add('hidden');
+  } else {
+    document.getElementById('setupKeyInput').style.borderColor = '#e05555';
+    document.getElementById('setupKeyInput').placeholder = 'Please enter your API key first';
+  }
+}
+
+function getApiKey() {
+  return localStorage.getItem('bloomsource_api_key') || '';
+}
+
+function callClaude(body) {
+  const key = getApiKey();
+  if (!key) {
+    document.getElementById('setupModal').classList.remove('hidden');
+    throw new Error('No API key');
+  }
+  return fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01'
+    },
+    body: JSON.stringify(body)
+  }).then(r => r.json());
+}
+
+// ══════════════════════════════
+// CAREER PAGE SCRAPING (via CORS proxy)
+// ══════════════════════════════
+const CAREER_PAGES = {
+  'Turner Construction':         'https://www.turnerconstruction.com/careers/job-search',
+  'Hensel Phelps':               'https://www.henselphelps.com/careers/open-positions/',
+  'DPR Construction':            'https://www.dpr.com/careers/open-positions',
+  'McCarthy Building Companies': 'https://www.mccarthy.com/careers/available-positions',
+  'Mortenson Construction':      'https://jobs.mortenson.com/jobs',
+  'Skanska USA':                 'https://www.skanska.com/en/careers/open-positions/',
+  'Clark Construction':          'https://www.clarkconstruction.com/careers/open-positions',
+  'Walsh Group':                 'https://www.walshgroup.com/careers.html',
+  'Gilbane Building Company':    'https://www.gilbaneco.com/careers/job-listings/',
+  'Balfour Beatty US':           'https://www.balfourbeattyus.com/careers/open-positions',
+  'Suffolk Construction':        'https://www.suffolk.com/careers/open-positions',
+  'Whiting-Turner':              'https://www.whiting-turner.com/careers/',
+  'Swinerton Builders':          'https://www.swinerton.com/careers/open-positions/',
+  'JE Dunn Construction':        'https://www.jedunn.com/careers/open-positions/',
+  'Brasfield & Gorrie':          'https://www.brasfieldgorrie.com/careers/',
+  'Kiewit':                      'https://kiewit.com/careers/find-opportunities/',
+  'PCL Construction':            'https://www.pcl.com/careers/',
+  'Pepper Construction':         'https://www.pepperconstruction.com/careers/',
+  'Robins & Morton':             'https://www.robinsmorton.com/careers/',
+  'Hoar Construction':           'https://www.hoar.com/careers/',
+  'Ryan Companies':              'https://www.ryancompanies.com/careers/',
+  'Shawmut Design & Construction':'https://www.shawmut.com/careers/',
+  'Consigli Construction':       'https://www.consigli.com/careers/',
+  'Sundt Construction':          'https://www.sundt.com/careers/',
+  'Barton Malow':                'https://www.bartonmalow.com/careers/',
+};
+
+async function scrapeCareerPage(companyName, roleQuery) {
+  const careerUrl = CAREER_PAGES[companyName];
+  if (!careerUrl) return { company: companyName, found: false, jobs: [], careerUrl: `https://www.google.com/search?q=${encodeURIComponent(companyName)}+careers` };
+
+  try {
+    // allorigins.win is a reliable free CORS proxy
+    const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(careerUrl)}`;
+    const resp = await fetch(proxyUrl, { signal: AbortSignal.timeout(10000) });
+    const data = await resp.json();
+    const html = data.contents || '';
+
+    if (!html) return { company: companyName, found: false, jobs: [], careerUrl };
+
+    // Parse with DOMParser
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+    const roleWords = roleQuery.toLowerCase().split(/\s+/).filter(w => w.length > 3);
+
+    const jobs = [];
+    const seen = new Set();
+
+    // Check all text-bearing elements
+    const els = doc.querySelectorAll('a, h2, h3, h4, li, td, [class*="job"], [class*="position"], [class*="title"]');
+    els.forEach(el => {
+      const text = el.textContent.trim();
+      if (!text || text.length < 5 || text.length > 120) return;
+      const textLow = text.toLowerCase();
+      const matches = roleWords.some(w => textLow.includes(w));
+      if (!matches) return;
+      const key = textLow.substring(0, 40);
+      if (seen.has(key)) return;
+      seen.add(key);
+      const href = el.tagName === 'A' ? (el.getAttribute('href') || '') : '';
+      const fullHref = href.startsWith('http') ? href : href ? careerUrl + href : careerUrl;
+      jobs.push({ title: text.substring(0, 80), url: fullHref });
+    });
+
+    return { company: companyName, found: jobs.length > 0, jobs: jobs.slice(0, 4), totalFound: jobs.length, careerUrl };
+
+  } catch (e) {
+    return { company: companyName, found: false, jobs: [], careerUrl, error: e.message };
+  }
+}
+
+async function aSearchCompanies() {
+  const title  = document.getElementById('a-title').value.trim();
+  const geo    = document.getElementById('a-geo').value.trim();
+  const exp    = document.getElementById('a-exp').value || '5+';
+  const sector = document.getElementById('a-sector').value || '';
+  const skills = document.getElementById('a-skills').value.trim();
+
+  if (!title) { alert('Please enter the candidate\'s title in Step 1 first.'); aGoTo(1); return; }
+  if (!geo)   { alert('Please enter a geography in Step 1 first.'); aGoTo(1); return; }
+
+  document.getElementById('a-search-label').textContent = `${title} · ${geo}`;
+
+  const btnTxt  = document.getElementById('a-search-txt');
+  const btnSpin = document.getElementById('a-search-spin');
+  btnTxt.textContent = 'Searching...';
+  btnSpin.classList.remove('hidden');
+  document.getElementById('a-search-btn').disabled = true;
+
+  showSearchProgress('Step 1 of 3 — AI identifying target companies...');
+
+  try {
+    // ── PHASE 1: AI identifies companies ──────────────────
+    const aiData = await callClaude({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1200,
+      messages: [{
+        role: 'user',
+        content: `You are a construction industry recruiter. List 12 real US construction companies likely to be hiring a ${title} in ${geo} right now.
+
+Criteria:
+- Must genuinely operate in or near: ${geo}
+- Sector: ${sector || 'commercial/general construction'}
+- Experience level: ${exp} years
+- Skills: ${skills || 'general construction'}
+
+Return ONLY a JSON array, no markdown. Each object:
+- "name": exact company name matching the CAREER_PAGES database when possible (use names like "Turner Construction", "Hensel Phelps", "DPR Construction", "McCarthy Building Companies", "Mortenson Construction", "Skanska USA", "Clark Construction", "Walsh Group", "Gilbane Building Company", "Balfour Beatty US", "Suffolk Construction", "Whiting-Turner", "Swinerton Builders", "JE Dunn Construction", "Brasfield & Gorrie", "Kiewit", "Pepper Construction", "Robins & Morton", "Hoar Construction", "Ryan Companies")
+- "role": likely job title they post (close to "${title}")
+- "location": their nearest office to ${geo}
+- "reason": max 10 words why they hire this role here
+- "size": one of "National GC","Regional GC","Specialty Contractor","CM Firm","Design-Build"
+
+Only real companies. Vary sizes. Geography must match.`
+      }]
+    });
+
+    const raw = aiData.content.map(b => b.text || '').join('');
+    const companies = JSON.parse(raw.replace(/```json|```/g, '').trim());
+
+    // ── PHASE 2: Scrape career pages in parallel ────────
+    updateSearchProgress(`Step 2 of 3 — Checking ${companies.length} career pages...`);
+
+    const scrapeResults = await Promise.allSettled(
+      companies.map(c => scrapeCareerPage(c.name, title))
+    );
+
+    // ── PHASE 3: Merge results ──────────────────────────
+    updateSearchProgress('Step 3 of 3 — Merging results...');
+    await new Promise(r => setTimeout(r, 300));
+
+    S.a.companies = companies.map((c, i) => {
+      const res = scrapeResults[i].status === 'fulfilled' ? scrapeResults[i].value : {};
+      return {
+        name: c.name,
+        role: res.jobs?.[0]?.title || c.role,
+        location: c.location,
+        source: c.size,
+        reason: c.reason,
+        hasLivePosting: res.found || false,
+        liveJobCount: res.totalFound || 0,
+        careerUrl: res.careerUrl || CAREER_PAGES[c.name] || '',
+        indeedUrl: `https://www.indeed.com/jobs?q=${encodeURIComponent(title)}+${encodeURIComponent(c.name)}&l=${encodeURIComponent(geo)}`,
+        linkedinUrl: `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(title)}+${encodeURIComponent(c.name)}&location=${encodeURIComponent(geo)}`
+      };
+    });
+
+    S.a.companies.sort((a, b) => (b.hasLivePosting ? 1 : 0) - (a.hasLivePosting ? 1 : 0));
+    hideSearchProgress();
+    aRenderCompanies();
+
+  } catch (err) {
+    hideSearchProgress();
+    if (err.message === 'No API key') return;
+    document.getElementById('a-companies-section').classList.remove('hidden');
+    document.getElementById('a-co-body').innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted2);padding:24px;font-size:13px;">Search failed: ${err.message}. Add companies manually below.</td></tr>`;
+    document.getElementById('a-to-3').style.display = 'inline-flex';
+  } finally {
+    btnTxt.textContent = '🔍 Search Again';
+    btnSpin.classList.add('hidden');
+    document.getElementById('a-search-btn').disabled = false;
+  }
+}
+
+function showSearchProgress(msg) {
+  let el = document.getElementById('searchProgressCard');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'searchProgressCard';
+    el.className = 'card';
+    el.style.cssText = 'border-color:var(--a-border);text-align:center;padding:28px;';
+    const sec = document.getElementById('a-companies-section');
+    sec.parentNode.insertBefore(el, sec);
+  }
+  el.style.display = 'block';
+  el.innerHTML = `
+    <div style="font-size:24px;margin-bottom:12px;">🌸</div>
+    <div style="font-weight:700;color:var(--text);margin-bottom:6px;" id="searchProgressMsg">${msg}</div>
+    <div style="display:flex;justify-content:center;gap:6px;margin-top:14px;">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--a);animation:typingDot 1.2s infinite;"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--a);animation:typingDot 1.2s 0.2s infinite;"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--a);animation:typingDot 1.2s 0.4s infinite;"></div>
+    </div>`;
+}
+
+function updateSearchProgress(msg) {
+  const el = document.getElementById('searchProgressMsg');
+  if (el) el.textContent = msg;
+}
+
+function hideSearchProgress() {
+  const el = document.getElementById('searchProgressCard');
+  if (el) el.style.display = 'none';
+}
+
+function aLoadSample() { aSearchCompanies(); }
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || chat.busy) return;
+
+  input.value = '';
+  input.style.height = 'auto';
+  addMessage('user', text);
+
+  chat.busy = true;
+  document.getElementById('chatSendBtn').disabled = true;
+  showTyping();
+
+  try {
+    const data = await callClaude({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: buildSystemPrompt(),
+      messages: chat.history.filter(m => m.role === 'user' || m.role === 'assistant')
+    });
+    hideTyping();
+    if (data.content?.[0]) {
+      addMessage('ai', data.content.map(b => b.text || '').join(''));
+    } else {
+      addMessage('ai', 'Something went wrong — please try again.');
+    }
+  } catch (err) {
+    hideTyping();
+    if (err.message !== 'No API key') addMessage('ai', 'Connection error. Check your network and try again.');
+  } finally {
+    chat.busy = false;
+    document.getElementById('chatSendBtn').disabled = false;
+    document.getElementById('chatInput').focus();
+  }
+}
+
+// Show setup modal on load if no key saved
+window.addEventListener('load', () => {
+  if (!getApiKey()) {
+    document.getElementById('setupModal').classList.remove('hidden');
+  } else {
+    document.getElementById('setupModal').classList.add('hidden');
+  }
+});
+
+
+function aAddManual() {
+  const inp  = document.getElementById('a-manual-co');
+  const name = inp.value.trim();
+  if (!name) return;
+  const role = document.getElementById('a-title').value || 'Construction';
+  const geo  = document.getElementById('a-geo').value  || 'Various';
+  S.a.companies.push({ name, role, location: geo, source: 'Manual', reason: 'Added manually' });
+  aRenderCompanies();
+  inp.value = '';
+}
+
+function aRenderCompanies() {
+  const tbody = document.getElementById('a-co-body');
+  tbody.innerHTML = S.a.companies.map((c, i) => `
+    <tr>
+      <td><input type="checkbox" class="a-co-cb" data-i="${i}" checked onchange="aUpdateSelected()"></td>
+      <td>
+        <strong style="font-size:13px;">${c.name}</strong>
+        <div style="margin-top:4px; display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+          <span class="tag tag-a" style="font-size:10px;">${c.source || 'GC'}</span>
+          ${c.hasLivePosting
+            ? `<span class="tag" style="background:rgba(74,181,100,0.12);color:#2d8a4e;border:1px solid rgba(74,181,100,0.3);font-size:10px;">✓ ${c.liveJobCount} live posting${c.liveJobCount !== 1 ? 's' : ''}</span>`
+            : `<span class="tag tag-gray" style="font-size:10px;">Career page checked</span>`
+          }
+        </div>
+      </td>
+      <td style="font-size:13px; color:var(--text);">${c.role}</td>
+      <td style="color:var(--muted2); font-size:12px;">${c.location}</td>
+      <td>
+        <div style="font-size:11px; color:var(--muted2); font-style:italic; margin-bottom:6px;">${c.reason || ''}</div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          ${c.careerUrl ? `<a href="${c.careerUrl}" target="_blank" class="btn btn-ghost btn-sm" style="font-size:10px; padding:3px 8px; border-radius:6px;">🏢 Careers</a>` : ''}
+          <a href="${c.indeedUrl}" target="_blank" class="btn btn-ghost btn-sm" style="font-size:10px; padding:3px 8px; border-radius:6px;">📋 Indeed</a>
+          <a href="${c.linkedinUrl}" target="_blank" class="btn btn-ghost btn-sm" style="font-size:10px; padding:3px 8px; border-radius:6px;">🔷 LinkedIn</a>
+        </div>
+      </td>
+    </tr>`).join('');
+  document.getElementById('a-co-count').textContent = S.a.companies.length;
+  document.getElementById('a-companies-section').classList.remove('hidden');
+  document.getElementById('a-to-3').style.display = 'inline-flex';
+
+  // Summary line
+  const live = S.a.companies.filter(c => c.hasLivePosting).length;
+  if (live > 0) {
+    const note = document.createElement('div');
+    note.style.cssText = 'font-size:12px;color:var(--muted2);margin-top:10px;padding-top:10px;border-top:1px solid var(--border);';
+    note.innerHTML = `<strong style="color:#2d8a4e;">✓ ${live} companies</strong> have confirmed live postings on their career pages. Sorted to top.`;
+    document.querySelector('#a-companies-section .card').appendChild(note);
+  }
+
+  aUpdateSelected();
+}
+
+function aUpdateSelected() {
+  S.a.selectedCompanies = [];
+  document.querySelectorAll('.a-co-cb').forEach(cb => {
+    if (cb.checked) S.a.selectedCompanies.push(S.a.companies[cb.dataset.i]);
+  });
+}
+
+function aSelectAll() {
+  document.querySelectorAll('.a-co-cb').forEach(cb => cb.checked = true);
+  aUpdateSelected();
+}
+
+function buildAStep3() {
+  aUpdateSelected();
+  document.getElementById('a-sel-count').textContent = S.a.selectedCompanies.length;
+  document.getElementById('a-sel-list').innerHTML = S.a.selectedCompanies.map(c =>
+    `<span class="tag tag-a" style="font-size:12px; padding:4px 10px;">${c.name}</span>`).join('');
+
+  document.querySelectorAll('#a-hm-titles .pill').forEach(p => {
+    p.onclick = () => p.classList.toggle('sel-a');
+  });
+}
+
+function aGetHMTitles() {
+  return [...document.querySelectorAll('#a-hm-titles .pill.sel-a')].map(p => p.textContent);
+}
+
+function aGeneratePrompt() {
+  const title = document.getElementById('a-title').value || 'Construction Professional';
+  const geo = document.getElementById('a-geo').value || 'United States';
+  const exp = document.getElementById('a-exp').value || '5+';
+  const sector = document.getElementById('a-sector').value || 'All sectors';
+  const skills = document.getElementById('a-skills').value || '';
+  const notes = document.getElementById('a-notes').value || '';
+  const companies = S.a.selectedCompanies.map(c => c.name);
+  const hmTitles = aGetHMTitles();
+
+  const prompt = `You are my construction recruiter assistant. I have a candidate I need to place and I need you to find the hiring managers at companies actively posting for their role.
+
+## MY CANDIDATE PROFILE
+- Role / Title: ${title}
+- Geography: ${geo}
+- Experience: ${exp} years
+- Sector: ${sector}
+- Key Skills: ${skills || 'N/A'}
+- Notes: ${notes || 'N/A'}
+
+## COMPANIES ACTIVELY HIRING FOR THIS ROLE
+${companies.map((c, i) => `${i+1}. ${c}`).join('\n')}
+
+## TARGET HIRING MANAGER TITLES
+${hmTitles.map((t, i) => `${i+1}. ${t}`).join('\n')}
+
+---
+
+## YOUR TASK — Find hiring managers and their contact info. Pause for my approval between steps.
+
+### STEP 1 — LinkedIn Sales Navigator: Find Hiring Managers
+1. Go to: https://www.linkedin.com/sales/search/people
+2. Search filters:
+   - Title: ${hmTitles.slice(0,3).map(t => `"${t}"`).join(' OR ')}
+   - Current Company: ${companies.slice(0,8).join(', ')}
+   - Geography: ${geo}
+3. Extract a list with: Full name, Title, Company, LinkedIn URL
+4. Show me the list and ask: "I found [X] hiring managers. Do you approve this list?"
+5. Wait for approval.
+
+### STEP 2 — Seamless.AI: Get Contact Info
+Once approved:
+1. Go to: https://app.seamless.ai/search/people
+2. Filters: Title = ${hmTitles.slice(0,3).join(', ')} | Company = ${companies.slice(0,6).join(', ')} | Location = ${geo}
+3. Show Results → Select All → Export CSV (phone + email)
+
+### STEP 3 — Summary
+- List of hiring managers with contact info
+- Top 3 companies most likely to move fast on this candidate
+- Draft outreach message from me (the recruiter) to the hiring manager
+
+Start with Step 1 now.`;
+
+  document.getElementById('a-prompt-box').textContent = prompt;
+  document.getElementById('a-prompt-section').classList.remove('hidden');
+
+  navigator.clipboard.writeText(prompt).then(() => {
+    document.getElementById('a-copied').classList.add('show');
+    setTimeout(() => document.getElementById('a-copied').classList.remove('show'), 4000);
+  }).catch(() => {});
+}
+
+function aCopyPrompt() {
+  const text = document.getElementById('a-prompt-box').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    document.getElementById('a-copied').classList.add('show');
+    setTimeout(() => document.getElementById('a-copied').classList.remove('show'), 3000);
+  });
+}
+
+function buildAStep4() {
+  const title = document.getElementById('a-title').value || '—';
+  const geo = document.getElementById('a-geo').value || '—';
+  document.getElementById('a-candidate-summary').textContent = `${title} · ${geo}`;
+  document.getElementById('a-exp-cos').textContent = S.a.selectedCompanies.length;
+  document.getElementById('a-exp-hm').textContent = aGetHMTitles().length;
+}
+
+function aExportCSV() {
+  const title = document.getElementById('a-title').value || '';
+  const geo = document.getElementById('a-geo').value || '';
+  const exp = document.getElementById('a-exp').value || '';
+  const sector = document.getElementById('a-sector').value || '';
+  const skills = document.getElementById('a-skills').value || '';
+  const hmTitles = aGetHMTitles();
+
+  let csv = `RecruiterPro — Candidate Placement Export\nDate: ${new Date().toLocaleDateString()}\n\n`;
+  csv += `CANDIDATE PROFILE\nTitle,${title}\nGeography,${geo}\nExperience,${exp}\nSector,${sector}\nSkills,"${skills}"\n\n`;
+  csv += `HIRING COMPANIES\nCompany,Role Posted,Location,Source\n`;
+  S.a.selectedCompanies.forEach(c => csv += `"${c.name}","${c.role}","${c.location}","${c.source}"\n`);
+  csv += `\nHIRING MANAGER TARGET TITLES\nTitle\n`;
+  hmTitles.forEach(t => csv += `"${t}"\n`);
+  csv += `\nSEARCH STRINGS\nPlatform,Search String\n`;
+  csv += `LinkedIn Sales Navigator,"${hmTitles.slice(0,3).map(t=>`"${t}"`).join(' OR ')} at ${S.a.selectedCompanies.slice(0,5).map(c=>c.name).join(', ')}"\n`;
+  csv += `Seamless.AI,"Title: ${hmTitles.slice(0,3).join(', ')} | Company: ${S.a.selectedCompanies.slice(0,5).map(c=>c.name).join(', ')} | Location: ${geo}"\n`;
+
+  downloadCSV(csv, `RecruiterPro_Candidate_${new Date().toISOString().slice(0,10)}.csv`);
+}
+
+// ══════════════════════════════
+// WORKFLOW B — JOB TO FILL
+// ══════════════════════════════
+function bGoTo(n) {
+  if (n === 3) buildBStep3();
+  if (n === 4) buildBStep4();
+  document.querySelectorAll('#wf-b .step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('sb-p' + n).classList.add('active');
+  updateStepBar('sb', n, 4);
+  S.b.step = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Competitor database
+const compDB = {
+  'turner': ['Clark Construction','Whiting-Turner','Suffolk Construction','Balfour Beatty US','Skanska USA','Gilbane Building Company','Hensel Phelps','McCarthy Building Companies'],
+  'hensel phelps': ['Turner Construction','Skanska USA','PCL Construction','DPR Construction','Mortenson Construction','Walsh Group','Clark Construction','Gilbane Building Company'],
+  'dpr': ['Swinerton Builders','Webcor Builders','Skanska USA','Hensel Phelps','Mortenson Construction','Turner Construction','McCarthy Building Companies','Dome Construction'],
+  'mccarthy': ['JE Dunn Construction','Mortenson Construction','Sundt Construction','Turner Construction','DPR Construction','Pepper Construction','Robins & Morton','Brasfield & Gorrie'],
+  'mortenson': ['DPR Construction','McCarthy Building Companies','Ryan Companies','Hensel Phelps','PCL Construction','Turner Construction','Kiewit','JE Dunn Construction'],
+  'skanska': ['Turner Construction','Clark Construction','Suffolk Construction','Gilbane Building Company','Walsh Group','Kiewit','Balfour Beatty US','Hensel Phelps'],
+  'kiewit': ['Walsh Group','Skanska USA','Bechtel','Fluor','PCL Construction','Granite Construction','AECOM','Turner Construction'],
+  'clark': ['Turner Construction','Whiting-Turner','Gilbane Building Company','Skanska USA','Suffolk Construction','Balfour Beatty US','Hensel Phelps','McCarthy Building Companies'],
+  'walsh': ['Kiewit','Skanska USA','Power Construction','Bulley & Andrews','Turner Construction','Granite Construction','Pepper Construction','JE Dunn Construction'],
+  'gilbane': ['Turner Construction','Skanska USA','Clark Construction','Shawmut Design & Construction','Consigli Construction','Suffolk Construction','Whiting-Turner','LF Driscoll'],
+  'suffolk': ['Turner Construction','Clark Construction','Gilbane Building Company','Skanska USA','Whiting-Turner','Shawmut Design & Construction','Consigli Construction','Balfour Beatty US'],
+  'brasfield': ['Robins & Morton','Hoar Construction','Turner Construction','McCarthy Building Companies','Batson-Cook','Balfour Beatty US','Choate Construction','BE&K Building Group'],
+  'swinerton': ['DPR Construction','Webcor Builders','Turner Construction','Hensel Phelps','McCarthy Building Companies','Dome Construction','Plant Construction','Devcon Construction'],
+  'je dunn': ['McCarthy Building Companies','Mortenson Construction','Turner Construction','Pepper Construction','Ryan Companies','Nabholz Construction','Great Plains Energy','Crossland Construction'],
+  'balfour': ['Turner Construction','Clark Construction','Skanska USA','Hensel Phelps','Walsh Group','Gilbane Building Company','Suffolk Construction','Whiting-Turner'],
+  'whiting-turner': ['Turner Construction','Clark Construction','Gilbane Building Company','Suffolk Construction','Skanska USA','Balfour Beatty US','Hensel Phelps','Barton Malow'],
+};
+
+const defaultComps = ['Turner Construction','Clark Construction','Whiting-Turner','Suffolk Construction','Skanska USA','Gilbane Building Company','Hensel Phelps','McCarthy Building Companies'];
+
+function bFindCompetitors() {
+  const client = document.getElementById('b-client').value.trim();
+  if (!client) { alert('Enter your client\'s company name first.'); return; }
+
+  document.getElementById('b-comp-txt').textContent = 'Looking up...';
+  document.getElementById('b-comp-spin').classList.remove('hidden');
+
+  setTimeout(() => {
+    S.b.clientName = client;
+    const key = Object.keys(compDB).find(k => client.toLowerCase().includes(k) || k.includes(client.toLowerCase().split(' ')[0]));
+    const list = key ? compDB[key] : defaultComps;
+
+    S.b.competitors = list.map(name => ({ name, selected: true }));
+    bRenderCompetitors();
+
+    document.getElementById('b-comp-txt').textContent = 'Find Competitors';
+    document.getElementById('b-comp-spin').classList.add('hidden');
+    document.getElementById('b-to-3').style.display = 'inline-flex';
+  }, 500);
+}
+
+function bRenderCompetitors() {
+  const container = document.getElementById('b-comp-cards');
+  container.innerHTML = S.b.competitors.map((c, i) => `
+    <div style="display:flex; align-items:center; gap:12px; background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:11px 14px;" id="bcc-${i}">
+      <input type="checkbox" id="bcc-cb-${i}" ${c.selected?'checked':''} style="width:15px;height:15px;accent-color:var(--b);flex-shrink:0;" onchange="bToggleComp(${i},this.checked)">
+      <span style="font-weight:600; font-size:14px;">${c.name}</span>
+      <span class="tag tag-b" style="margin-left:auto;">Competitor</span>
+    </div>`).join('');
+  document.getElementById('b-comp-count').textContent = S.b.competitors.length;
+  document.getElementById('b-comp-results').classList.remove('hidden');
+}
+
+function bToggleComp(i, checked) {
+  S.b.competitors[i].selected = checked;
+  const el = document.getElementById('bcc-' + i);
+  el.style.borderColor = checked ? 'var(--b-border)' : 'var(--border)';
+}
+
+function bSelectAllComps() {
+  S.b.competitors.forEach((c, i) => {
+    c.selected = true;
+    const cb = document.getElementById('bcc-cb-' + i);
+    if (cb) cb.checked = true;
+    const el = document.getElementById('bcc-' + i);
+    if (el) el.style.borderColor = 'var(--b-border)';
+  });
+}
+
+function bAddManualComp() {
+  const inp = document.getElementById('b-manual-comp');
+  const name = inp.value.trim();
+  if (!name) return;
+  S.b.competitors.push({ name, selected: true });
+  bRenderCompetitors();
+  inp.value = '';
+}
+
+function bGetSelectedComps() {
+  return S.b.competitors.filter(c => c.selected).map(c => c.name);
+}
+
+function buildBStep3() {
+  const title = document.getElementById('b-title').value || 'Construction Professional';
+  const geo = document.getElementById('b-geo').value || 'United States';
+  const exp = document.getElementById('b-exp').value || '5+';
+  const sector = document.getElementById('b-sector').value || 'All sectors';
+  const reqs = document.getElementById('b-reqs').value || '';
+  const projSize = document.getElementById('b-projsize').value || 'Any';
+  const salary = document.getElementById('b-salary').value || '';
+  const comps = bGetSelectedComps();
+
+  document.getElementById('b-context-preview').innerHTML = `
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 32px;">
+      <div><span style="color:var(--b); font-weight:600;">Role:</span> ${title}</div>
+      <div><span style="color:var(--b); font-weight:600;">Geography:</span> ${geo}</div>
+      <div><span style="color:var(--b); font-weight:600;">Client:</span> ${S.b.clientName || '—'}</div>
+      <div><span style="color:var(--b); font-weight:600;">Competitors:</span> ${comps.length} companies</div>
+      <div><span style="color:var(--b); font-weight:600;">Experience:</span> ${exp} years</div>
+      <div><span style="color:var(--b); font-weight:600;">Sector:</span> ${sector}</div>
+      <div><span style="color:var(--b); font-weight:600;">Project Size:</span> ${projSize}</div>
+      <div><span style="color:var(--b); font-weight:600;">Salary:</span> ${salary || 'Not specified'}</div>
+    </div>`;
+}
+
+function bGeneratePrompt() {
+  const title = document.getElementById('b-title').value || 'Construction Professional';
+  const geo = document.getElementById('b-geo').value || 'United States';
+  const exp = document.getElementById('b-exp').value || '5+';
+  const sector = document.getElementById('b-sector').value || 'All sectors';
+  const reqs = document.getElementById('b-reqs').value || '';
+  const projSize = document.getElementById('b-projsize').value || 'Any';
+  const salary = document.getElementById('b-salary').value || 'Not specified';
+  const comps = bGetSelectedComps();
+  const client = S.b.clientName;
+
+  const prompt = `You are my construction recruiter assistant. I have a job to fill and need you to find people currently working in this role at competitor companies.
+
+## JOB TO FILL
+- Role / Title: ${title}
+- Client Company: ${client || 'Confidential'}
+- Geography: ${geo}
+- Min. Experience: ${exp} years
+- Sector: ${sector}
+- Project Size: ${projSize}
+- Salary Range: ${salary}
+- Requirements: ${reqs || 'N/A'}
+
+## TARGET COMPETITOR COMPANIES (employ people in this role — DO NOT include ${client || 'the client'})
+${comps.map((c, i) => `${i+1}. ${c}`).join('\n')}
+
+---
+
+## YOUR TASK — Find people currently in this role at these companies. Pause for my approval between steps.
+
+### STEP 1 — LinkedIn Sales Navigator: Find Candidates
+1. Go to: https://www.linkedin.com/sales/search/people
+2. Search filters:
+   - Title: "${title}" (and similar titles)
+   - Current Company: ${comps.slice(0,8).join(', ')}
+   - Geography: ${geo}
+   - Seniority: Mid-Senior, Director
+3. Scroll first 2-3 pages, extract candidates:
+   - Full name, Current title, Current company, Location, LinkedIn URL, Approx. tenure
+4. Show me the list and ask: "I found [X] candidates currently in this role. Approve to pull contact info?"
+5. Wait for approval.
+
+### STEP 2 — Seamless.AI: Get Contact Info
+Once approved:
+1. Go to: https://app.seamless.ai/search/people
+2. Filters: Title = "${title}" | Company = ${comps.slice(0,6).join(', ')} | Location = ${geo}
+3. Show Results → Select All → Export CSV (includes direct phone + email)
+
+### STEP 3 — Summary
+- Total candidates found
+- Top 5 recommended candidates (best fit for: ${title}, ${exp} years, ${sector})
+- Draft outreach message to passive candidates on behalf of a recruiter
+
+Start with Step 1 now.`;
+
+  document.getElementById('b-prompt-box').textContent = prompt;
+  document.getElementById('b-prompt-section').classList.remove('hidden');
+
+  navigator.clipboard.writeText(prompt).then(() => {
+    document.getElementById('b-copied').classList.add('show');
+    setTimeout(() => document.getElementById('b-copied').classList.remove('show'), 4000);
+  }).catch(() => {});
+}
+
+function bCopyPrompt() {
+  const text = document.getElementById('b-prompt-box').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    document.getElementById('b-copied').classList.add('show');
+    setTimeout(() => document.getElementById('b-copied').classList.remove('show'), 3000);
+  });
+}
+
+function buildBStep4() {
+  const title = document.getElementById('b-title').value || '—';
+  const geo = document.getElementById('b-geo').value || '—';
+  const comps = bGetSelectedComps();
+  document.getElementById('b-job-summary').textContent = `${title} · ${geo}`;
+  document.getElementById('b-exp-cos').textContent = comps.length;
+}
+
+function bExportCSV() {
+  const title = document.getElementById('b-title').value || '';
+  const geo = document.getElementById('b-geo').value || '';
+  const exp = document.getElementById('b-exp').value || '';
+  const sector = document.getElementById('b-sector').value || '';
+  const reqs = document.getElementById('b-reqs').value || '';
+  const projSize = document.getElementById('b-projsize').value || '';
+  const salary = document.getElementById('b-salary').value || '';
+  const comps = bGetSelectedComps();
+  const client = S.b.clientName;
+
+  let csv = `RecruiterPro — Job Fill Export\nDate: ${new Date().toLocaleDateString()}\n\n`;
+  csv += `JOB DETAILS\nRole,${title}\nClient,${client}\nGeography,${geo}\nExperience,${exp}\nSector,${sector}\nProject Size,${projSize}\nSalary,${salary}\nRequirements,"${reqs}"\n\n`;
+  csv += `TARGET COMPETITOR COMPANIES\nCompany\n`;
+  comps.forEach(c => csv += `"${c}"\n`);
+  csv += `\nSEARCH STRINGS\nPlatform,Search String\n`;
+  csv += `LinkedIn Sales Navigator,"Title: ${title} | Company: ${comps.slice(0,6).join(', ')} | Location: ${geo}"\n`;
+  csv += `Seamless.AI,"Title: ${title} | Company: ${comps.slice(0,6).join(', ')} | Location: ${geo}"\n`;
+
+  downloadCSV(csv, `RecruiterPro_Job_${new Date().toISOString().slice(0,10)}.csv`);
+}
+
+// ══════════════════════════════
+// SHARED UTILS
+// ══════════════════════════════
+function downloadCSV(content, filename) {
+  const blob = new Blob([content], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+
+// ══════════════════════════════
+// CHAT PANEL
+// ══════════════════════════════
+const chat = {
+  history: [],
+  busy: false,
+  initialized: false
+};
+
+function buildSystemPrompt() {
+  const mode = S.mode;
+  if (mode === 'a') {
+    const title = document.getElementById('a-title')?.value || 'Not set';
+    const geo   = document.getElementById('a-geo')?.value   || 'Not set';
+    const exp   = document.getElementById('a-exp')?.value   || '5+';
+    const sector= document.getElementById('a-sector')?.value|| 'All';
+    const skills= document.getElementById('a-skills')?.value|| '';
+    const notes = document.getElementById('a-notes')?.value || '';
+    const cos   = S.a.selectedCompanies.length
+                  ? S.a.selectedCompanies.map(c=>c.name).join(', ')
+                  : 'Not yet selected';
+    const hmTitles = aGetHMTitles().join(', ') || 'VP Operations, Director of Construction, Regional Manager';
+    return `You are BloomSource, an expert construction industry recruiter assistant embedded inside a recruiting tool called BloomSource.
+
+The recruiter is in WORKFLOW A — they have a candidate to place.
+
+CANDIDATE PROFILE:
+- Title: ${title}
+- Geography: ${geo}
+- Experience: ${exp} years
+- Sector: ${sector}
+- Skills: ${skills || 'N/A'}
+- Notes: ${notes || 'N/A'}
+
+HIRING COMPANIES IDENTIFIED: ${cos}
+TARGET HIRING MANAGER TITLES: ${hmTitles}
+
+Your job is to help the recruiter place this candidate. Guide them step by step:
+1. First, help them search LinkedIn Sales Navigator for hiring managers at these companies using the exact filters above
+2. Then guide them to Seamless.AI to get contact info
+3. Help them craft outreach messages
+4. Answer any questions about the search strategy
+
+Be concise, practical, and specific. When giving LinkedIn or Seamless instructions, give exact filter values they should type. Use a warm, professional tone. Keep responses focused and actionable — no long preambles.`;
+  } else {
+    const title   = document.getElementById('b-title')?.value   || 'Not set';
+    const geo     = document.getElementById('b-geo')?.value     || 'Not set';
+    const exp     = document.getElementById('b-exp')?.value     || '5+';
+    const sector  = document.getElementById('b-sector')?.value  || 'All';
+    const reqs    = document.getElementById('b-reqs')?.value    || '';
+    const projSize= document.getElementById('b-projsize')?.value|| 'Any';
+    const salary  = document.getElementById('b-salary')?.value  || 'Not specified';
+    const client  = S.b.clientName || 'Not set';
+    const comps   = bGetSelectedComps().length
+                    ? bGetSelectedComps().join(', ')
+                    : 'Not yet selected';
+    return `You are BloomSource, an expert construction industry recruiter assistant embedded inside a recruiting tool called BloomSource.
+
+The recruiter is in WORKFLOW B — they have a job to fill.
+
+JOB DETAILS:
+- Role: ${title}
+- Client Company: ${client} (DO NOT recruit from this company)
+- Geography: ${geo}
+- Experience Required: ${exp} years
+- Sector: ${sector}
+- Project Size: ${projSize}
+- Salary: ${salary}
+- Requirements: ${reqs || 'N/A'}
+
+TARGET COMPETITOR COMPANIES: ${comps}
+
+Your job is to help the recruiter find passive candidates currently in this role at competitor companies. Guide them step by step:
+1. First, help them search LinkedIn Sales Navigator for people currently holding this role at the competitor companies listed
+2. Then guide them to Seamless.AI to get those people's direct phone and email
+3. Help craft outreach messages to passive candidates
+4. Answer any questions about the search strategy
+
+Be concise, practical, and specific. When giving LinkedIn or Seamless instructions, give exact filter values to type. Use a warm, professional tone. Keep responses focused and actionable.`;
+  }
+}
+
+function buildContextBar() {
+  const mode = S.mode;
+  if (mode === 'a') {
+    const title = document.getElementById('a-title')?.value || '—';
+    const geo   = document.getElementById('a-geo')?.value   || '—';
+    const cos   = S.a.selectedCompanies.length;
+    return `<strong>Candidate:</strong> ${title} · <strong>Location:</strong> ${geo} · <strong>Companies:</strong> ${cos || 'none yet'}`;
+  } else {
+    const title = document.getElementById('b-title')?.value || '—';
+    const geo   = document.getElementById('b-geo')?.value   || '—';
+    const comps = bGetSelectedComps().length;
+    const client = S.b.clientName || '—';
+    return `<strong>Role:</strong> ${title} · <strong>Client:</strong> ${client} · <strong>Location:</strong> ${geo} · <strong>Competitors:</strong> ${comps}`;
+  }
+}
+
+function openChat() {
+  document.getElementById('chatOverlay').classList.add('open');
+  document.getElementById('chatPanel').classList.add('open');
+
+  // Update context bar
+  document.getElementById('chatContextBar').innerHTML = buildContextBar();
+
+  // Update icon + sub color for mode
+  const isB = S.mode === 'b';
+  document.getElementById('chatIcon').className = 'chat-header-icon ' + S.mode;
+  document.getElementById('chatIcon').textContent = isB ? '🏔️' : '🌸';
+  document.getElementById('chatSub').textContent = isB ? 'Job Fill · Context loaded' : 'Candidate Placement · Context loaded';
+  document.getElementById('chatTrigger').className = 'chat-trigger ' + S.mode;
+
+  // Send opening message if first time
+  if (!chat.initialized) {
+    chat.initialized = true;
+    const opener = S.mode === 'a'
+      ? `Hi! I've loaded your candidate profile. I can see you're placing a **${document.getElementById('a-title')?.value || 'construction professional'}** in **${document.getElementById('a-geo')?.value || 'your target area'}**.\n\nWould you like me to:\n1. Guide you through LinkedIn Sales Navigator to find hiring managers\n2. Help you search Seamless.AI for contact info\n3. Draft an outreach message\n\nJust tell me where to start, or type "go" and I'll walk you through step 1 now.`
+      : `Hi! I've loaded your job details. You need a **${document.getElementById('b-title')?.value || 'construction professional'}** in **${document.getElementById('b-geo')?.value || 'your target area'}** — and I can see ${bGetSelectedComps().length} competitor companies to source from.\n\nWould you like me to:\n1. Guide you through LinkedIn Sales Navigator to find candidates\n2. Help you search Seamless.AI for their contact info\n3. Draft a passive candidate outreach message\n\nType "go" and I'll start with Step 1 right now.`;
+    addMessage('ai', opener);
+  }
+
+  document.getElementById('chatInput').focus();
+}
+
+function closeChat() {
+  document.getElementById('chatOverlay').classList.remove('open');
+  document.getElementById('chatPanel').classList.remove('open');
+}
+
+function addMessage(role, text) {
+  const container = document.getElementById('chatMessages');
+  const isUser = role === 'user';
+  const initials = 'YOU';
+
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + (isUser ? 'user' : 'ai');
+  div.innerHTML = `
+    <div class="chat-avatar ${isUser ? 'user-av' : 'ai'}">${isUser ? initials : '🌸'}</div>
+    <div class="chat-bubble">${formatMsg(text)}</div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+
+  if (role === 'user') chat.history.push({ role: 'user', content: text });
+  else chat.history.push({ role: 'assistant', content: text });
+}
+
+function showTyping() {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ai'; div.id = 'typingIndicator';
+  div.innerHTML = `<div class="chat-avatar ai">🌸</div>
+    <div class="chat-typing"><span></span><span></span><span></span></div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('typingIndicator');
+  if (el) el.remove();
+}
+
+function formatMsg(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>')
+    .replace(/^\d+\.\s/gm, '<br>• ');
+}
+
+// sendChat defined above in GitHub Pages section
+
+// Re-wrap selectMode so chat resets when workflow switches
+const _origSelectMode = selectMode;
+selectMode = function(m) {
+  _origSelectMode(m);
+  const trigger = document.getElementById('chatTrigger');
+  if (trigger) trigger.className = 'chat-trigger ' + m;
+  chat.initialized = false;
+  chat.history = [];
+  document.getElementById('chatMessages').innerHTML = '';
+};
+
+function resetAll() {
+  location.reload();
+}
+</script>
+</body>
+</html>
