@@ -1,0 +1,80 @@
+# 🌸 BloomSource — GitHub Pages Setup (5 minutes)
+
+## What You Need
+- A GitHub account (free at github.com)
+- Your Anthropic API key (from console.anthropic.com)
+- The bloomsource.html file
+
+---
+
+## Step 1 — Create a GitHub Repository
+
+1. Go to github.com and sign in
+2. Click the green "New" button (top left)
+3. Repository name: `bloomsource`
+4. Set to: ✅ Public
+5. Check: ✅ Add a README file
+6. Click "Create repository"
+
+---
+
+## Step 2 — Upload bloomsource.html
+
+1. In your new repo, click "Add file" → "Upload files"
+2. Drag and drop `bloomsource.html` into the upload area
+3. IMPORTANT: Rename the file to `index.html` before uploading
+   (or rename it on your computer first)
+4. Click "Commit changes"
+
+---
+
+## Step 3 — Enable GitHub Pages
+
+1. In your repo, click "Settings" (top menu)
+2. Click "Pages" in the left sidebar
+3. Under "Branch", select: `main`
+4. Folder: `/ (root)`
+5. Click "Save"
+6. Wait 1-2 minutes
+
+---
+
+## Step 4 — Open Your App
+
+Your app will be live at:
+  https://YOUR-USERNAME.github.io/bloomsource
+
+(GitHub will show you the exact URL in the Pages settings)
+
+Bookmark it — this is your permanent link!
+
+---
+
+## Step 5 — Enter Your API Key
+
+1. Open the URL in Chrome
+2. The setup screen appears — enter your Anthropic API key
+3. Click "Start BloomSource"
+4. Your key is saved in your browser — you only enter it once
+
+Get an API key at: https://console.anthropic.com
+(Pay-per-use — typical session costs a few cents)
+
+---
+
+## Updating the App
+
+If you get a new version of bloomsource.html:
+1. Go to your GitHub repo
+2. Click on `index.html`
+3. Click the pencil (edit) icon
+4. Click "..." → "Upload file" to replace it
+5. Commit — live in ~1 minute
+
+---
+
+## Security Note
+
+Your API key is stored in your browser's localStorage.
+It is NEVER uploaded to GitHub or any server.
+It goes directly from your browser to api.anthropic.com only.
